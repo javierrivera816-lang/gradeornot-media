@@ -26,6 +26,8 @@ header{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);-webkit-backd
 article,.list{max-width:760px;margin:0 auto;padding-top:48px;padding-bottom:24px}
 h1{font-weight:900;font-size:clamp(34px,5vw,54px);line-height:1.06;letter-spacing:-.02em;margin:16px 0 18px;text-wrap:balance}
 .lede{font-size:clamp(18px,1.6vw,21px);color:var(--muted);margin:0 0 30px}
+.inl{margin:26px 0;padding:14px 18px;border:1px solid rgba(34,211,238,.35);border-radius:14px;background:rgba(34,211,238,.07);font-size:17px}
+.inl a{color:var(--cyan,#22d3ee);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 h2{font-weight:900;font-size:clamp(24px,3vw,32px);line-height:1.15;margin:44px 0 12px;text-wrap:balance}
 article p,article li{color:#D5DEEC}
 article ul,article ol{padding-left:22px}
@@ -80,13 +82,13 @@ footer p{margin:6px 0;max-width:60em}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}.rv{opacity:1;transform:none}}
 '''
 L={
-'en':dict(lang='en',home='/',dir='guides',idx='Guides',get='Get the app',cta_h='Let the app do the math',cta_p='Scan a card and get the answer in seconds. Free on iPhone and Android.',more='Keep reading',
+'en':dict(lang='en',home='/',dir='guides',idx='Guides',get='Get the app',inl='Want the number for your own card? Scan it free: <a href="{IOS}">Grade or Not on iPhone</a> or <a href="{AND}">on Android</a>.',cta_h='Let the app do the math',cta_p='Scan a card and get the answer in seconds. Free on iPhone and Android.',more='Keep reading',
  foot='<a href="/support">Support</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/guides/">Guides</a><a href="/es">Español</a>',
  legal='<p>Price data in the app by <a href="https://www.sportscardspro.com" rel="noopener">SportsCardsPro</a> and <a href="https://www.pricecharting.com" rel="noopener">PriceCharting</a>.</p><p>Grade or Not is not a grading company. No grade is guaranteed: the grading company decides. Prices are estimates based on recent sales and listings, not offers to buy.</p><p>Grade or Not is not affiliated with PSA, Beckett, SGC, CGC, eBay, The Pokémon Company, Disney, Bandai or any card manufacturer or grading company. Apple, the Apple logo and App Store are trademarks of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.</p><p>© 2026 Grade or Not™. All rights reserved.</p>',
  note='The numbers on this page are examples to show the math. They are not real prices or fees. Check the grading company\'s current price list before you send a card.',
  follow='Follow @gradeornotapp',ios_alt='Download on the App Store',and_alt='Get it on Google Play',
  idx_title='Card grading and card value guides | Grade or Not™',idx_desc='Plain guides for collectors: when grading a card pays off, how to find what a card is worth, and how to check condition before you send it.',idx_h='Guides for collectors',idx_l='Short, plain answers to the questions every collector asks before paying for grading. Sports cards and trading card games.'),
-'es':dict(lang='es',home='/es',dir='guias',idx='Guías',get='Descarga la app',cta_h='Deja que la app haga la cuenta',cta_p='Escanea una carta y recibe la respuesta en segundos. Gratis en iPhone y Android.',more='Sigue leyendo',
+'es':dict(lang='es',home='/es',dir='guias',idx='Guías',get='Descarga la app',inl='¿Quieres el número de tu propia carta? Escanéala gratis: <a href="{IOS}">Grade or Not en iPhone</a> o <a href="{AND}">en Android</a>.',cta_h='Deja que la app haga la cuenta',cta_p='Escanea una carta y recibe la respuesta en segundos. Gratis en iPhone y Android.',more='Sigue leyendo',
  foot='<a href="/support">Soporte</a><a href="/privacy">Privacidad</a><a href="/terms">Términos</a><a href="/guias/">Guías</a><a href="/">English</a>',
  legal='<p>Datos de precios en la app por <a href="https://www.sportscardspro.com" rel="noopener">SportsCardsPro</a> y <a href="https://www.pricecharting.com" rel="noopener">PriceCharting</a>.</p><p>Grade or Not no es una compañía de gradeo. Ninguna nota está garantizada: la decide la compañía de gradeo. Los precios son estimados basados en ventas y publicaciones recientes, no ofertas de compra.</p><p>Grade or Not no está afiliada con PSA, Beckett, SGC, CGC, eBay, The Pokémon Company, Disney, Bandai ni con ningún fabricante de cartas o compañía de gradeo. Apple, el logo de Apple y App Store son marcas de Apple Inc. Google Play y el logo de Google Play son marcas de Google LLC.</p><p>© 2026 Grade or Not™. Todos los derechos reservados.</p>',
  note='Los números de esta página son ejemplos para enseñar la cuenta. No son precios ni tarifas reales. Revisa la lista de precios actual de la compañía de gradeo antes de enviar una carta.',
@@ -384,11 +386,15 @@ for lang in('en','es'):
     for g in G:
         a=g[lang]; canon=f"{B}/{t['dir']}/{a['slug']}"; alt=f"{B}/{L[o]['dir']}/{g[o]['slug']}"
         more=''.join(f'<a href="/{t["dir"]}/{x[lang]["slug"]}">{x[lang]["h1"]}<small>{x[lang]["lede"].split(". ")[0]}.</small></a>' for x in [G[(G.index(g)+1)%len(G)],G[(G.index(g)+2)%len(G)]])
+        inl='<p class="inl">'+t['inl'].replace('{IOS}',IOS).replace('{AND}',AND)+'</p>'
+        parts=a['body'].split('<h2')
+        k=len(parts)//2 if len(parts)>=4 else None
+        body_x=inl+a['body'] if False else (('<h2'.join(parts[:k])+inl+'<h2'+'<h2'.join(parts[k:])) if k else a['body']+inl)
         main=f'''<article>
 <div class="kick"><a href="/{t['dir']}/">{t['idx']}</a> · {a['kick']}</div>
 <h1>{a['h1']}</h1>
 <p class="lede">{a['lede']}</p>
-{a['body']}
+{body_x}
 <p class="note">{t['note']}</p>
 <h2>{t['more']}</h2><div class="more">{more}</div>
 </article>'''
