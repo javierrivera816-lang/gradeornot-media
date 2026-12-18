@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grade or Not™: Sports Card Scanner & Card Values App</title>
+<meta name="description" content="Scan a sports or trading card and see what it is worth raw and graded. Grade or Not™ tells you if grading pays off. Free on iPhone and Android.">
+<link rel="canonical" href="https://gradeornot.net/">
+<meta name="theme-color" content="#05070F">
+<meta name="apple-itunes-app" content="app-id=6825426900">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Grade or Not">
+<meta property="og:title" content="Grade or Not™: Scan a card. Know if grading pays off.">
+<meta property="og:description" content="See what your sports cards and TCG cards are worth raw and graded, and whether grading pays off. Free on iPhone and Android.">
+<meta property="og:url" content="https://gradeornot.net/">
+<meta property="og:image" content="https://gradeornot.net/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&family=Noto+Serif:ital,wght@0,600;1,500;1,600&family=Barlow+Condensed:wght@600;700&display=swap">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"SoftwareApplication","name":"Grade or Not: Card Values","description":"Scan a sports or trading card to see what it is worth raw and graded, and whether grading pays off.","applicationCategory":"SportsApplication","operatingSystem":"iOS, Android","url":"https://gradeornot.net/","image":"https://gradeornot.net/assets/icon-512.png","installUrl":["https://apps.apple.com/us/app/grade-or-not-card-values/id6825426900","https://play.google.com/store/apps/details?id=net.gradeornot.app"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},
+{"@type":"Organization","name":"Grade or Not","url":"https://gradeornot.net/","logo":"https://gradeornot.net/assets/icon-512.png","sameAs":["https://www.instagram.com/gradeornotapp","https://www.tiktok.com/@gradeornotapp","https://www.youtube.com/@gradeornotapp","https://www.facebook.com/gradeornotapp"]},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Is it worth grading my card?","acceptedAnswer":{"@type":"Answer","text":"It depends on what the card sells for raw, what it sells for at each grade, and what grading and selling cost. Grade or Not does that math for you and gives a clear verdict: Send it, Borderline or Keep it raw."}},
+{"@type":"Question","name":"Does Grade or Not grade my card?","acceptedAnswer":{"@type":"Answer","text":"No. Grade or Not is not a grading company and no grade is guaranteed. The grading company decides the grade. The app shows estimated values so you can decide before you pay for grading."}},
+{"@type":"Question","name":"Which cards does it work with?","acceptedAnswer":{"@type":"Answer","text":"Baseball, basketball, football, hockey and soccer cards, plus trading card games such as Pokémon, One Piece and Lorcana."}},
+{"@type":"Question","name":"Where do the prices come from?","acceptedAnswer":{"@type":"Answer","text":"From sold prices in established price guides. Price data by SportsCardsPro and PriceCharting. All values are estimates, not offers to buy."}},
+{"@type":"Question","name":"Is Grade or Not free?","acceptedAnswer":{"@type":"Answer","text":"Yes. It is free to download on iPhone and Android, and every calculator is free. Grade or Not Pro adds unlimited scans and binders."}}
+]}]}
+</script>
+<style>
+:root{--bg:#05070F;--bg2:#0A1022;--ink:#F8FAFC;--muted:#B6C2D6;--dim:#7C8AA5;--line:rgba(148,178,255,.14);--cyan:#3DE0FF;--violet:#A78BFA;--gold1:#B89159;--gold2:#E8D4A1;--green:#34D399;--card:rgba(16,24,48,.62);color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Nunito,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+/* background */
+.sky{position:fixed;inset:0;z-index:-2;background:radial-gradient(1200px 700px at 78% -10%,rgba(61,224,255,.16),transparent 60%),radial-gradient(900px 600px at 0% 20%,rgba(167,139,250,.14),transparent 60%),linear-gradient(180deg,#070B1A,#05070F 60%)}
+.sky::before,.sky::after{content:"";position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;animation:drift 22s ease-in-out infinite alternate}
+.sky::before{width:520px;height:520px;left:-120px;top:30%;background:#1B3A8F}
+.sky::after{width:460px;height:460px;right:-100px;top:55%;background:#0E6E8C;animation-duration:28s;animation-direction:alternate-reverse}
+.grid{position:fixed;inset:0;z-index:-1;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 80% 60% at 50% 20%,#000 20%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 20%,#000 20%,transparent 75%);opacity:.5;animation:gridmove 30s linear infinite}
+@keyframes drift{to{transform:translate3d(80px,-60px,0) scale(1.15)}}
+@keyframes gridmove{to{background-position:56px 56px}}
+/* header */
+header{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(5,7,15,.6);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.mark{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900;letter-spacing:.09em;font-size:19px}
+.mark img{width:34px;height:34px;border-radius:9px}
+.mark i{font:italic 600 15px "Noto Serif",serif;color:var(--muted);letter-spacing:0;margin:0 2px}
+.grad{background:linear-gradient(90deg,var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.get{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;font-weight:800;font-size:15px;text-decoration:none;color:#04121C;background:linear-gradient(90deg,var(--cyan),#8FB8FF);box-shadow:0 0 0 0 rgba(61,224,255,.5);animation:pulse 2.6s ease-out infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 14px rgba(61,224,255,0)}100%{box-shadow:0 0 0 0 rgba(61,224,255,0)}}
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding-top:64px;padding-bottom:72px}
+.kick{font:700 14px/1 "Barlow Condensed",sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--cyan)}
+h1{font-weight:900;font-size:clamp(40px,6.2vw,72px);line-height:1.02;letter-spacing:-.02em;margin:16px 0 18px;text-wrap:balance}
+h1 span{display:block}
+.lede{font-size:clamp(17px,1.5vw,20px);color:var(--muted);max-width:34em;margin:0 0 28px}
+.badges{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.badges a{display:block;position:relative;border-radius:10px;overflow:hidden;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.badges a:hover,.badges a:focus-visible{transform:translateY(-3px) scale(1.03)}
+.badges a::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.35) 50%,transparent 60%);transform:translateX(-120%);animation:sheen 4.5s ease-in-out infinite}
+.badges a:nth-child(2)::after{animation-delay:.5s}
+@keyframes sheen{0%,60%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+.badges img{height:56px;width:auto}
+.fine{margin-top:16px;font-size:14px;color:var(--dim)}
+.es{margin-top:10px;font:italic 500 16px "Noto Serif",serif;color:var(--muted)}
+/* phone */
+.stage{position:relative;display:flex;justify-content:center;perspective:1400px;min-height:560px}
+.phone{position:relative;width:min(300px,72vw);aspect-ratio:660/1434;border-radius:44px;padding:9px;background:linear-gradient(145deg,#2A3350,#0B1020 40%,#1B2340);box-shadow:0 40px 90px -20px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.08),0 0 80px -10px rgba(61,224,255,.35);transform-style:preserve-3d;transform:rotateY(var(--ry,-14deg)) rotateX(var(--rx,6deg));transition:transform .2s ease-out;animation:float 6s ease-in-out infinite}
+.phone .scr{position:relative;width:100%;height:100%;border-radius:36px;overflow:hidden;background:#05070F}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:top}
+.scan{position:absolute;left:0;right:0;height:90px;top:-90px;background:linear-gradient(180deg,transparent,rgba(61,224,255,.28) 80%,rgba(61,224,255,.95));animation:scan 4.2s cubic-bezier(.5,0,.5,1) infinite;mix-blend-mode:screen}
+@keyframes scan{0%{top:-90px}55%,100%{top:105%}}
+@keyframes float{50%{translate:0 -14px}}
+.chip{position:absolute;display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:14px;background:rgba(10,16,34,.82);border:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-weight:800;font-size:14px;box-shadow:0 14px 40px -10px rgba(0,0,0,.7);animation:pop .7s cubic-bezier(.2,1.4,.3,1) both,bob 5s ease-in-out infinite}
+.chip small{display:block;font-weight:600;color:var(--dim);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.c1{left:0;top:16%;animation-delay:.5s,0s}
+.c2{right:0;top:44%;animation-delay:.9s,.8s}
+.c3{left:4%;bottom:12%;animation-delay:1.3s,1.6s}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
+.gold{font-family:"Noto Serif",serif;font-weight:600;font-variant-numeric:tabular-nums;background:linear-gradient(90deg,var(--gold1),var(--gold2),var(--gold1));-webkit-background-clip:text;background-clip:text;color:transparent}
+.c2 .gold{font-size:22px}
+@keyframes pop{from{opacity:0;transform:scale(.6) translateY(20px)}}
+@keyframes bob{50%{translate:0 -8px}}
+/* sections */
+section{padding:72px 0}
+h2{font-weight:900;font-size:clamp(28px,3.6vw,44px);line-height:1.1;letter-spacing:-.01em;margin:10px 0 14px;text-wrap:balance}
+.sub{color:var(--muted);max-width:40em;margin:0 0 36px}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{position:relative;padding:26px;border-radius:22px;background:var(--card);border:1px solid var(--line);overflow:hidden;min-width:0}
+.card::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:conic-gradient(from var(--a,0deg),transparent 0 70%,rgba(61,224,255,.9) 85%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 6s linear infinite;pointer-events:none}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes spin{to{--a:360deg}}
+.num{font:700 15px "Barlow Condensed",sans-serif;letter-spacing:.2em;color:var(--cyan)}
+.card h3{font-size:21px;font-weight:800;margin:10px 0 6px}
+.card p{margin:0;color:var(--muted);font-size:16px}
+.verd{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.v{padding:18px;border-radius:18px;border:1px solid var(--line);background:rgba(10,16,34,.6)}
+.v b{display:block;font-weight:900;letter-spacing:.06em;font-size:18px}
+.v span{color:var(--muted);font-size:15px}
+.v.s b{color:var(--green)}.v.b b{color:#FBBF24}.v.k b{color:#F87171}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;padding:36px 0}
+.feat:nth-of-type(even) .shot{order:2}
+.shot{display:flex;justify-content:center;perspective:1200px}
+.shot .phone{width:min(260px,64vw);animation:none;transform:rotateY(var(--tilt,10deg)) rotateX(4deg);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.feat:nth-of-type(even) .phone{--tilt:-10deg}
+.feat.in .phone{transform:rotateY(0) rotateX(0)}
+.feat ul{padding:0;margin:14px 0 0;list-style:none}
+.feat li{position:relative;padding-left:26px;margin:8px 0;color:var(--muted)}
+.feat li::before{content:"";position:absolute;left:2px;top:.62em;width:10px;height:10px;border-radius:3px;background:linear-gradient(135deg,var(--cyan),var(--violet))}
+.marq{overflow:hidden;border-block:1px solid var(--line);padding:18px 0;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.marq div{display:flex;gap:44px;width:max-content;animation:marq 26s linear infinite;font:700 22px "Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.marq span::after{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--cyan);margin-left:44px;vertical-align:middle}
+@keyframes marq{to{transform:translateX(-50%)}}
+details{border-bottom:1px solid var(--line);padding:6px 0}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px;font-weight:800;font-size:19px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-weight:400;font-size:28px;color:var(--cyan);transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0 0 18px;color:var(--muted);max-width:44em}
+.cta{text-align:center;padding:64px 24px;border-radius:32px;background:radial-gradient(600px 300px at 50% 0,rgba(61,224,255,.18),transparent 70%),var(--card);border:1px solid var(--line)}
+.cta .badges{justify-content:center;margin-top:26px}
+.cta img.ic{width:84px;height:84px;border-radius:20px;margin:0 auto 18px;box-shadow:0 0 60px rgba(61,224,255,.4)}
+
+.social{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin:0 0 26px}
+.social .sl{font-family:'Barlow Condensed',sans-serif;letter-spacing:.22em;text-transform:uppercase;font-size:14px;color:var(--cyan)}
+.social .sb{display:flex;flex-wrap:wrap;gap:10px}
+.social a{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:0 16px 0 13px;border-radius:999px;color:#fff;text-decoration:none;font-weight:800;font-size:14px;background:rgba(255,255,255,.05);border:1px solid rgba(61,224,255,.28);transition:transform .25s cubic-bezier(.2,.8,.2,1),background .25s,border-color .25s,box-shadow .25s}
+.social a svg{width:22px;height:22px;flex:none;color:var(--cyan);transition:color .25s}
+.social a:hover,.social a:focus-visible{transform:translateY(-3px);background:linear-gradient(135deg,rgba(61,224,255,.22),rgba(167,139,250,.22));border-color:var(--cyan);box-shadow:0 10px 28px rgba(61,224,255,.25)}
+.social a:hover svg{color:#fff}
+.social.center{justify-content:center;flex-direction:column;margin:30px 0 0}
+.social.center .sb{justify-content:center}
+@media (prefers-reduced-motion:reduce){.social a{transition:none}}
+footer{padding:44px 0 60px;color:var(--dim);font-size:14px}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 22px;margin-bottom:18px}
+footer nav a{color:var(--muted);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+footer nav a:hover{color:var(--cyan)}
+footer p{margin:6px 0;max-width:60em}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:8px}
+@media (max-width:860px){
+.hero{grid-template-columns:1fr;padding-top:36px;text-align:center}
+.lede{margin-inline:auto}.badges{justify-content:center}
+.stage{min-height:0;margin-top:10px}
+.steps,.verd{grid-template-columns:1fr}
+.feat{grid-template-columns:1fr;gap:24px;text-align:left}
+.feat:nth-of-type(even) .shot{order:0}
+.c1{left:-4px}.c2{right:-4px}
+section{padding:52px 0}
+.badges img{height:50px}
+}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"></div><div class="grid" aria-hidden="true"></div>
+
+<header><div class="wrap bar">
+<a class="mark" href="/" aria-label="Grade or Not home"><img src="assets/icon-192.png" alt="" width="34" height="34">GRADE<i>or</i><span class="grad">NOT</span></a>
+<a class="get" href="#get">Get the app</a>
+</div></header>
+
+<main>
+<div class="wrap hero">
+<div>
+<div class="kick">Should you grade it?</div>
+<h1><span>Scan a card.</span><span class="grad">Know if grading pays off.</span></h1>
+<p class="lede">Grade or Not™ reads your card, finds what it sells for raw and at every grade, and tells you the minimum grade that is worth more than selling it raw, after grading and selling costs.</p>
+<div class="badges">
+<a href="https://apps.apple.com/us/app/grade-or-not-card-values/id6825426900" aria-label="Download on the App Store"><img src="assets/appstore-badge.svg" alt="Download on the App Store" width="168" height="56"></a>
+<a href="https://play.google.com/store/apps/details?id=net.gradeornot.app" aria-label="Get it on Google Play"><img src="assets/googleplay-badge.png" alt="Get it on Google Play" width="188" height="56"></a>
+</div>
+<p class="fine">Free on iPhone and Android. Sports cards and trading card games.</p>
+<p class="es" lang="es">Escanea una carta y descubre si vale la pena enviarla a gradear.</p>
+</div>
+<div class="stage" id="stage">
+<div class="phone" id="heroPhone"><div class="scr"><img src="assets/verdict.webp" alt="Grade or Not verdict screen: Send it, with the estimated value at grade 8" width="660" height="1434" fetchpriority="high"><div class="scan"></div></div></div>
+<div class="chip c1"><span class="dot"></span><div><small>Verdict</small>SEND IT</div></div>
+<div class="chip c2"><div><small>If it gets an 8</small><span class="gold">$<span id="count">0.00</span></span><small>Estimated. Example numbers.</small></div></div>
+<div class="chip c3"><div><small>Demand</small>410 sold this year</div></div>
+</div>
+</div>
+
+<div class="marq" aria-hidden="true"><div>
+<span>Baseball</span><span>Basketball</span><span>Football</span><span>Hockey</span><span>Soccer</span><span>Pokémon</span><span>One Piece</span><span>Lorcana</span>
+<span>Baseball</span><span>Basketball</span><span>Football</span><span>Hockey</span><span>Soccer</span><span>Pokémon</span><span>One Piece</span><span>Lorcana</span>
+</div></div>
+
+<section class="wrap">
+<div class="kick rv">How it works</div>
+<h2 class="rv">Three steps. One clear answer.</h2>
+<p class="sub rv">No spreadsheets and no guessing. The app takes out the grading fee, shipping both ways and the selling fees for you.</p>
+<div class="steps">
+<div class="card rv"><div class="num">01</div><h3>Scan your card</h3><p>Take a photo of any sports card or trading card. The app finds the exact card for you.</p></div>
+<div class="card rv"><div class="num">02</div><h3>See every price</h3><p>Sold prices raw and at every grade, plus how many sold in the last year.</p></div>
+<div class="card rv"><div class="num">03</div><h3>Get the verdict</h3><p>A clear answer on whether grading should leave you more money than selling it raw.</p></div>
+</div>
+<div class="verd">
+<div class="v s rv"><b>SEND IT</b><span>Grading should leave you more money.</span></div>
+<div class="v b rv"><b>BORDERLINE</b><span>About the same. It depends on the grade it gets.</span></div>
+<div class="v k rv"><b>KEEP IT RAW</b><span>Grading would likely cost more than it adds.</span></div>
+</div>
+</section>
+
+<section class="wrap" aria-label="Features">
+<div class="feat rv">
+<div class="shot"><div class="phone"><div class="scr"><img src="assets/pay.webp" alt="How much should I pay screen marking a worn corner and a peeled edge on the card photo" width="660" height="1434" loading="lazy"></div></div></div>
+<div><div class="kick">Before you buy</div><h2>How much should I pay?</h2><p class="sub">Buying a raw card? Scan it and the app marks the flaws it can see in the photo and shows an estimated value for that copy.</p>
+<ul><li>Corners, edges, surface and centering</li><li>Each flaw shows how much it takes off</li><li>Spot a good deal before you pay</li></ul></div>
+</div>
+<div class="feat rv">
+<div class="shot"><div class="phone"><div class="scr"><img src="assets/binder.webp" alt="A binder page in Grade or Not with the estimated value of the collection on top" width="660" height="1434" loading="lazy"></div></div></div>
+<div><div class="kick">Your collection</div><h2>Binders that work for you</h2><p class="sub">Keep every card in binders you swipe through like the real thing, with the total estimated value always on top: <span class="gold">$229.00</span> in this example.</p>
+<ul><li>Binders that fill themselves: Worth grading, Graded, Raw, Losing value</li><li>See which cards moved this week</li><li>Track what you send for grading until it comes back</li></ul></div>
+</div>
+<div class="feat rv">
+<div class="shot"><div class="phone"><div class="scr"><img src="assets/tcg.webp" alt="Verdict screen for a trading card game card" width="660" height="1434" loading="lazy"></div></div></div>
+<div><div class="kick">Sports and TCG</div><h2>Built for every collector</h2><p class="sub">Baseball, basketball, football, hockey and soccer cards, plus Pokémon, One Piece, Lorcana and other trading card games.</p>
+<ul><li>Already graded? Scan the slab and see what you keep after fees</li><li>Ready-to-paste listing titles and descriptions to sell it right</li><li>English and Spanish</li></ul></div>
+</div>
+<div class="feat rv">
+<div class="shot"><div class="phone"><div class="scr"><img src="assets/showcase.webp" alt="3D showcase of a graded card in Grade or Not" width="660" height="1434" loading="lazy"></div></div></div>
+<div><div class="kick">Show it off</div><h2>Your best cards in 3D</h2><p class="sub">Put your favorite cards in a showcase that turns in your hand, and share your verdicts as images.</p></div>
+</div>
+</section>
+
+<section class="wrap">
+<div class="kick rv">Questions</div>
+<h2 class="rv">Good to know</h2>
+<div class="rv">
+<details><summary>Is it worth grading my card?</summary><p>It depends on what the card sells for raw, what it sells for at each grade, and what grading and selling cost. Grade or Not does that math for you and gives a clear verdict: Send it, Borderline or Keep it raw.</p></details>
+<details><summary>Does Grade or Not grade my card?</summary><p>No. Grade or Not is not a grading company and no grade is guaranteed. The grading company decides the grade. The app shows estimated values so you can decide before you pay for grading.</p></details>
+<details><summary>Which cards does it work with?</summary><p>Baseball, basketball, football, hockey and soccer cards, plus trading card games such as Pokémon, One Piece and Lorcana.</p></details>
+<details><summary>Where do the prices come from?</summary><p>From sold prices in established price guides. Price data by SportsCardsPro and PriceCharting. All values are estimates, not offers to buy.</p></details>
+<details><summary>Is Grade or Not free?</summary><p>Yes. It is free to download on iPhone and Android, and every calculator is free. Grade or Not Pro adds unlimited scans and binders.</p></details>
+</div>
+</section>
+
+<section class="wrap" id="get">
+<div class="cta rv">
+<img class="ic" src="assets/icon-192.png" alt="Grade or Not app icon" width="84" height="84" loading="lazy">
+<h2>Scan your first card today</h2>
+<p class="sub" style="margin-inline:auto">Free on iPhone and Android.</p>
+<div class="badges">
+<a href="https://apps.apple.com/us/app/grade-or-not-card-values/id6825426900" aria-label="Download on the App Store"><img src="assets/appstore-badge.svg" alt="Download on the App Store" width="168" height="56" loading="lazy"></a>
+<a href="https://play.google.com/store/apps/details?id=net.gradeornot.app" aria-label="Get it on Google Play"><img src="assets/googleplay-badge.png" alt="Get it on Google Play" width="188" height="56" loading="lazy"></a>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="wrap">
+<div class="social "><span class="sl">Follow @gradeornotapp</span><div class="sb"><a href="https://www.instagram.com/gradeornotapp" target="_blank" rel="noopener" aria-label="Grade or Not on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg><span>Instagram</span></a><a href="https://www.tiktok.com/@gradeornotapp" target="_blank" rel="noopener" aria-label="Grade or Not on TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3.2v13.3a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.2a6.1 6.1 0 1 0 5.2 6V8.6a7.6 7.6 0 0 0 4.4 1.4V6.8a4.5 4.5 0 0 1-4.4-4.8z"/></svg><span>TikTok</span></a><a href="https://www.youtube.com/@gradeornotapp" target="_blank" rel="noopener" aria-label="Grade or Not on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="5" width="21" height="14" rx="4.5" fill="currentColor"/><path d="M10 9l5.200 3L10 15z" fill="#05070F"/></svg><span>YouTube</span></a><a href="https://www.facebook.com/gradeornotapp" target="_blank" rel="noopener" aria-label="Grade or Not on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.600 22v-8.200h2.800l.4-3.300h-3.200V8.400c0-.9.300-1.600 1.600-1.600h1.700V3.900c-.3 0-1.300-.1-2.500-.1-2.500 0-4.200 1.500-4.200 4.300v2.400H7.400v3.300h2.800V22z"/></svg><span>Facebook</span></a></div></div>
+<nav aria-label="Footer">
+<a href="support">Support · Soporte</a>
+<a href="privacy">Privacy · Privacidad</a>
+<a href="terms">Terms</a>
+</nav>
+<p>Price data by <a href="https://www.sportscardspro.com" rel="noopener">SportsCardsPro</a> and <a href="https://www.pricecharting.com" rel="noopener">PriceCharting</a>.</p>
+<p>Grade or Not is not a grading company. No grade is guaranteed: the grading company decides. Prices are estimates based on recent sales and listings, not offers to buy.</p>
+<p>Grade or Not is not affiliated with PSA, Beckett, SGC, CGC, eBay, The Pokémon Company, Disney, Bandai or any card manufacturer or grading company. Apple, the Apple logo and App Store are trademarks of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.</p>
+<p>© 2026 Grade or Not™. All rights reserved.<br><span lang="es">© 2026 Grade or Not™. Todos los derechos reservados.</span></p>
+</footer>
+
+<script>
+(function(){
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
+document.querySelectorAll('.rv').forEach(function(el,i){el.style.transitionDelay=(i%3)*90+'ms';io.observe(el)});
+var c=document.getElementById('count'),t0=null,end=61.78;
+function tick(t){if(!t0)t0=t;var p=Math.min((t-t0)/1600,1);p=1-Math.pow(1-p,3);c.textContent=(end*p).toFixed(2);if(p<1)requestAnimationFrame(tick)}
+setTimeout(function(){requestAnimationFrame(tick)},900);
+var st=document.getElementById('stage'),ph=document.getElementById('heroPhone');
+function tilt(x,y){var r=st.getBoundingClientRect();var dx=(x-r.left)/r.width-.5,dy=(y-r.top)/r.height-.5;ph.style.setProperty('--ry',(dx*26)+'deg');ph.style.setProperty('--rx',(-dy*16)+'deg')}
+st.addEventListener('pointermove',function(e){tilt(e.clientX,e.clientY)});
+st.addEventListener('pointerleave',function(){ph.style.removeProperty('--ry');ph.style.removeProperty('--rx')});
+})();
+</script>
+</body>
+</html>
