@@ -2,7 +2,7 @@
 
 - A "Guides" section in the body of the home page (English and Spanish) with 6 guides and a link to all of them.
 - Links to two guides inside the home answers.
-- 30 guide titles shortened to 60 characters or fewer, brand included.
+- 30 guide titles set to 50 to 60 characters, brand included.
 - 11 guide descriptions and the Spanish home description trimmed to 160 characters or fewer.
 - Alt text on the logo images. Sitemap dates of the pages that changed.
 

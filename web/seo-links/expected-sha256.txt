@@ -8,7 +8,7 @@
 0428c0f3906e4d327f3df95ce90810919ae23d1e9824b12a2136ad35b83dfd37  guias/como-revisar-la-condicion-de-una-carta.html
 31cbddf8ce3988277c7814da6bbe2822639590795f62430d1413f5e23345437f  guias/como-vender-cartas-deportivas.html
 e7aa924768deb3c12e18954328b4a9cd38d6d89b24527bf8d81f271d88e9bea8  guias/como-vender-cartas-gradeadas.html
-ce59be8b91d91cba90ca02b2d5bdc9cc97c1c87862f8d247d563cce6c3ff2e7c  guias/cuanto-cuesta-gradear-una-carta.html
+a3cec915f0134838c1c3e618492e0cdf669d1fdbe0d8155e1e1d9aebde750422  guias/cuanto-cuesta-gradear-una-carta.html
 1bf9e10ddb59de2805239ee89edad16ea2ec3917f49bc2c8758b652aee7fd8fd  guias/cuanto-vale-mi-carta-pokemon.html
 29ad698107129bf9af8824e04a59e3f7969b6ba77460db681d4b32d1a9bb416d  guias/cuanto-vale-mi-carta.html
 cf6eacfd8f27d172c4648ce980cb53e7224d80805a220acac7b44eb08f306275  guias/escala-de-gradeo-de-cartas.html
@@ -17,7 +17,7 @@ bdae1a9b8106491fce81490b39a1a1fb6a8970522ce5691efe69960bd166b280  guias/nota-est
 d3739b2b7d9a9677669a3276b8aaaefba601a472018deb46d0d1abcb7c650d2c  guias/psa-10-vs-psa-9-valor.html
 732076a9ee03a35b3f41b7a856485f54be922325ac0de68eb6079f8fdf220733  guias/psa-vs-bgs-vs-sgc-vs-cgc.html
 7b73a96733e627bfcf3af9b10e05063746b3beaee95d183e41dfa276ed772ecd  guias/que-es-gradear-una-carta.html
-179a9a590bb8092ea6023a544937678a90a80723a0a2ca0f1f996185c05f1ba0  guias/vale-la-pena-gradear-una-carta.html
+56bf31a51ebc097a63356857d2743a1c45cec4c6b6362c4bf5d699339273f221  guias/vale-la-pena-gradear-una-carta.html
 bd9b2c11cc295c9973d9d7557c2d58e25eee33a5e488a85ec850f8ec94f9f76f  guides/card-centering-explained.html
 4f15deabecc6f28927c7547ace596724cb41745381cc241cb7ff3e741b67a442  guides/card-grading-scale-explained.html
 9c21e4eb81bcd55411b61e728693e97c5a1ec09691471c4e6c28fd09b448c2c9  guides/card-value-app.html
@@ -29,7 +29,7 @@ d1dd0143aeeb147960df7e35b3228195cd8234f3b770bcb98e8ba66f99d4cdce  guides/how-muc
 e152cacb535546b3fc6446a340697339475deb1aa9ceff4c9e73bfc3a15cab23  guides/how-to-check-card-condition-before-grading.html
 49bb4928575f0150ff3eabe60dc504f099a6b64e10a8c358b0ac6f5c0cad8589  guides/how-to-identify-a-sports-card.html
 5d57096c11d5dcd944d709144628c7e5d06532e78bcc525c9e37a3b94135383f  guides/how-to-sell-graded-cards.html
-106b328e785ec07887934863c86430f10acbcdc9dd5407f41578b952ea717c85  guides/how-to-sell-sports-cards.html
+7941d14073523031bc4956558ddd645c9c861595500434966ab65323989a207e  guides/how-to-sell-sports-cards.html
 4f5b53bb605a40cdc1b469139c5c4b21f31d4c90ca9a0245833e27f14ccc5ab2  guides/index.html
 7ec192fa39878f169988cc511fa65b87f4edc153070b3c7f30a79754e96a3135  guides/is-it-worth-grading-a-card.html
 99690dfdd8dd7e01052a8f9c73cfb355b61a2b90fe521978d60fe246a1ba7b2c  guides/psa-10-vs-psa-9-value.html

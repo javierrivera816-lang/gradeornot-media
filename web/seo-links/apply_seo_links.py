@@ -23,7 +23,7 @@ TITLES = {
     "guides/how-much-is-my-pokemon-card-worth": "How much is my Pokémon card worth?",
     "guides/how-to-identify-a-sports-card": "How to identify a sports card or parallel",
     "guides/how-to-sell-graded-cards": "How to sell graded cards: PSA, BGS, SGC, CGC",
-    "guides/how-to-sell-sports-cards": "How to sell sports cards online",
+    "guides/how-to-sell-sports-cards": "Sell sports cards online: how to price them",
     "guides/psa-vs-bgs-vs-sgc-vs-cgc": "PSA vs BGS vs SGC vs CGC: which to pick",
     "guides/raw-vs-graded-cards": "Raw vs graded cards: which should you buy?",
     "guides/what-is-card-grading": "What is card grading and how does it work?",
@@ -35,7 +35,7 @@ TITLES = {
     "guias/como-revisar-la-condicion-de-una-carta": "Cómo revisar la condición de una carta",
     "guias/como-vender-cartas-deportivas": "Cómo vender cartas deportivas y de TCG",
     "guias/como-vender-cartas-gradeadas": "Cómo vender cartas gradeadas (slabs)",
-    "guias/cuanto-cuesta-gradear-una-carta": "¿Cuánto cuesta gradear una carta?",
+    "guias/cuanto-cuesta-gradear-una-carta": "¿Cuánto cuesta gradear una carta en total?",
     "guias/cuanto-vale-mi-carta-pokemon": "¿Cuánto vale mi carta Pokémon? Cómo saberlo",
     "guias/cuanto-vale-mi-carta": "Valor de cartas: ¿cuánto vale mi carta?",
     "guias/escala-de-gradeo-de-cartas": "Escala de gradeo de cartas: PSA 10, 9 y 8",
@@ -43,7 +43,7 @@ TITLES = {
     "guias/psa-10-vs-psa-9-valor": "PSA 10 vs PSA 9: por qué cambia el precio",
     "guias/psa-vs-bgs-vs-sgc-vs-cgc": "PSA vs BGS vs SGC vs CGC: ¿cuál elegir?",
     "guias/que-es-gradear-una-carta": "¿Qué es gradear una carta y cómo funciona?",
-    "guias/vale-la-pena-gradear-una-carta": "¿Vale la pena gradear una carta?",
+    "guias/vale-la-pena-gradear-una-carta": "¿Vale la pena gradear una carta o no?",
 }
 
 # Descriptions over 160 characters get cut in search results. Same text is
@@ -144,7 +144,7 @@ for slug, title in TITLES.items():
     p = ROOT / f"{slug}.html"
     s = old = p.read_text(encoding="utf-8")
     full = title + BRAND
-    assert len(full) <= 60, (slug, len(full))
+    assert 50 <= len(full) <= 60, (slug, len(full))
     s, a = re.subn(r"<title>.*?</title>", f"<title>{full}</title>", s, count=1, flags=re.S)
     s, b = re.subn(r'(<meta property="og:title" content=")[^"]*(")', lambda m: m[1] + full + m[2], s, count=1)
     assert a == b == 1, slug
